@@ -388,7 +388,7 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="sec-head"><div><span class="kicker">What you get</span><h2>Real-time visibility for owners and fleet managers</h2></div></div>
+  <div class="sec-head"><div><span class="kicker">What we do</span><h2>We guarantee real-time fleet visibility to owners &amp; fleet managers.</h2></div></div>
   <div class="grid g4">
     ${[['bell', 'Refuel and theft alerts', 'Instant alerts on every refuel and fuel drain, with location, time and volume.'],
        ['chart', 'Trip consumption', 'Every trip shows fuel consumed per kilometre (L/km), ready for analysis.'],
