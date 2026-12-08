@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FleetPulse · Live Map</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button class="icon-btn only-mobile" id="toggleSide" aria-label="Vehicle list">☰</button>
+  <div class="brand"><span class="logo"></span>FleetPulse <span class="sub">Telematics · Live map</span></div>
+  <nav class="kpis" id="kpis"></nav>
+  <div class="top-right">
+    <span class="live" id="live"><i></i>Connecting…</span>
+    <button class="icon-btn bell" id="alertBtn" aria-label="Alerts">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2Z"/></svg>
+      <b id="alertCount" hidden>0</b>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="side-head">
+      <input id="search" type="search" placeholder="Search plate, driver, group…" autocomplete="off">
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <select id="groupSel"><option value="">All groups</option></select>
+        <select id="sortSel">
+          <option value="plate">Sort: plate</option>
+          <option value="status">Sort: status</option>
+          <option value="speed">Sort: speed</option>
+          <option value="updated">Sort: last update</option>
+        </select>
+      </div>
+    </div>
+    <ul class="vlist" id="vlist"></ul>
+  </aside>
+
+  <main class="mapwrap">
+    <div id="map"></div>
+    <div class="map-tools">
+      <select id="layerSel" aria-label="Base map">
+        <option value="streets">Streets</option>
+        <option value="satellite">Satellite</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <label><input type="checkbox" id="tLabels" checked> Labels</label>
+      <label><input type="checkbox" id="tFences" checked> Geofences</label>
+      <label><input type="checkbox" id="tTrails"> Trails</label>
+      <button id="fitBtn">Fit fleet</button>
+    </div>
+    <div class="legend">
+      <span><i class="dot moving"></i>Moving</span><span><i class="dot idle"></i>Idle</span>
+      <span><i class="dot stopped"></i>Stopped</span><span><i class="dot offline"></i>Offline</span>
+    </div>
+  </main>
+
+  <section class="panel" id="detail" hidden></section>
+  <section class="panel alerts" id="alertsPanel" hidden>
+    <div class="panel-head"><h2>Alerts</h2><button class="icon-btn" data-close="alertsPanel" aria-label="Close">✕</button></div>
+    <div class="chips" id="alertChips"></div>
+    <ul class="alist" id="alist"></ul>
+  </section>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
