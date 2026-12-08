@@ -86,8 +86,8 @@
         ${marks}
         <line id="fmCur" x1="0" x2="0" y1="0" y2="${H}" stroke="#0d1f27" stroke-width="1" vector-effect="non-scaling-stroke" visibility="hidden"/>`;
       const l = sim.lv[Math.floor(m)], pct = l / sc.cap;
-      const fill = $('fmFill'), h = 94 * pct;
-      fill.setAttribute('y', 10 + 94 - h); fill.setAttribute('height', h);
+      const fill = $('fmFill'), top0 = +fill.dataset.top, full = +fill.dataset.h, h = full * pct;
+      fill.setAttribute('y', top0 + full - h); fill.setAttribute('height', h);
       fill.setAttribute('fill', pct < 0.15 ? '#ef4444' : '#ffae00');
       $('fmL').textContent = fmt(l) + ' L';
       $('fmP').textContent = Math.round(pct * 100) + '% full';

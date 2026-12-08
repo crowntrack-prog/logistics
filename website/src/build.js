@@ -394,11 +394,14 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
     </div>
     <div class="fm-main">
       <div class="fm-gauge">
-        <svg viewBox="0 0 64 110" aria-hidden="true"><defs><clipPath id="fmTank"><rect x="6" y="10" width="52" height="94" rx="10"/></clipPath></defs>
-          <rect x="22" y="2" width="20" height="10" rx="3" fill="#0b5a75"/>
-          <rect x="6" y="10" width="52" height="94" rx="10" fill="#e6eef1"/>
-          <g clip-path="url(#fmTank)"><rect id="fmFill" x="6" y="57" width="52" height="47" fill="#ffae00"/><rect x="6" y="10" width="14" height="94" fill="#fff" opacity=".18"/></g>
-          <rect x="6" y="10" width="52" height="94" rx="10" fill="none" stroke="#0b5a75" stroke-width="3"/>
+        <svg viewBox="0 0 116 72" aria-hidden="true"><defs><clipPath id="fmTank"><rect x="4" y="14" width="108" height="52" rx="3"/></clipPath></defs>
+          <rect x="80" y="5" width="18" height="10" rx="1.5" fill="#0b5a75"/><rect x="77" y="3" width="24" height="4" rx="1" fill="#0b5a75"/>
+          <rect x="4" y="14" width="108" height="52" fill="#e6eef1" rx="3"/>
+          <g clip-path="url(#fmTank)"><rect id="fmFill" x="4" y="40" width="108" height="26" fill="#ffae00" data-top="14" data-h="52"/><rect x="4" y="14" width="108" height="9" fill="#fff" opacity=".22"/></g>
+          <g stroke="#0b5a75" stroke-opacity=".55" stroke-width="5"><path d="M30 14v52M86 14v52"/></g>
+          <g stroke="#fff" stroke-opacity=".7" stroke-width="1"><path d="M4 27.5h108M4 40.5h108M4 53.5h108" stroke-dasharray="3 5"/></g>
+          <rect x="4" y="14" width="108" height="52" rx="3" fill="none" stroke="#0b5a75" stroke-width="3"/>
+          <path d="M22 66v4M94 66v4" stroke="#0b5a75" stroke-width="3" stroke-linecap="round"/>
         </svg>
         <div><b id="fmL">0 L</b><span id="fmP">0% full</span><small id="fmName">Prime mover · 600 L tank</small></div>
       </div>

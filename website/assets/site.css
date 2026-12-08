@@ -267,7 +267,7 @@ form.qf h3{grid-column:1/-1;margin:0}
 .fm-tabs button[aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:0 2px 8px rgba(0,40,55,.12)}
 .fm-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .fm-gauge{display:flex;align-items:center;gap:14px}
-.fm-gauge svg{width:58px;height:100px;flex:none}
+.fm-gauge svg{width:112px;height:70px;flex:none}
 .fm-gauge rect#fmFill{transition:y .25s linear,height .25s linear}
 .fm-gauge b{display:block;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fm-gauge span{display:block;font-weight:700;color:var(--teal-3);font-size:14px}
@@ -320,3 +320,4 @@ form.qf h3{grid-column:1/-1;margin:0}
   .fm-main{grid-template-columns:minmax(0,1fr)}
   .calc-box{grid-template-columns:minmax(0,1fr)}
 }
+@media (min-width:1021px) and (max-width:1240px){.fm-main{grid-template-columns:minmax(0,1fr)}.fm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
