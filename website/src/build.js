@@ -263,7 +263,7 @@ function header(file) {
 <main>`;
 }
 
-function footer() {
+function footer(extra = '') {
   return `</main>
 <footer class="ftr">
   <div class="wrap">
@@ -281,7 +281,7 @@ function footer() {
   </div>
   <div class="base"><div class="wrap"><span>© <span id="year">2025</span> Crowntrack Limited. All rights reserved.</span><span>…visibility on the move</span></div></div>
 </footer>
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js" defer></script>${extra}
 </body>
 </html>
 `;
@@ -378,13 +378,63 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
   + header('index.html') + `
 <section class="hero"><div class="wrap">
   <div>
-    <span class="kicker">Fuel &amp; fleet monitoring · Kenya</span>
-    <h1>Know where every truck is, and where every <em>litre</em> goes.</h1>
-    <p class="lead">Real-time location, instant refuel and fuel-drain alerts, and fuel consumed per kilometre on every trip. On the web and on your phone.</p>
-    <div class="actions"><a class="btn amber" href="contact.html#quote">Book a free demo</a><a class="btn ghost" href="tel:${CO.tel}">${icon('call').replace('<svg', '<svg width="20" height="20"')} ${CO.phone}</a></div>
-    <div class="proof">${STATS.slice(0, 3).map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <span class="kicker">Fuel monitoring system · Kenya</span>
+    <h1>Catch every refuel and every <em>drain</em>, as it happens.</h1>
+    <p class="lead">Fuel level sensors on every tank alert you to refuels and fuel theft with the location, time and volume, and show litres per kilometre for every trip. On the web and on your phone.</p>
+    <div class="actions"><a class="btn amber" href="contact.html?service=Fuel%20Monitoring#quote">Book a free demo</a><a class="btn ghost" href="#savings">Estimate your savings</a></div>
+    <div class="proof"><div><b>10%+</b><span>Fuel saving per trip, guaranteed</span></div><div><b>~90 min</b><span>Installation per vehicle</span></div><div><b>3k+</b><span>Units tracked</span></div></div>
   </div>
-  <div class="dash">${DASH}<p class="note">Illustration of the dashboard</p></div>
+  <div class="fm" id="fm" aria-label="Interactive fuel monitoring demo">
+    <div class="fm-top"><b>Fuel monitoring</b><span class="fm-live"><i></i>Demo · 24 h replay</span></div>
+    <div class="fm-tabs" role="group" aria-label="Choose what to monitor">
+      <button type="button" data-k="prime" aria-pressed="true">Prime mover</button>
+      <button type="button" data-k="truck" aria-pressed="false">Truck</button>
+      <button type="button" data-k="reefer" aria-pressed="false">Reefer genset</button>
+      <button type="button" data-k="tank" aria-pressed="false">Diesel tank</button>
+    </div>
+    <div class="fm-main">
+      <div class="fm-gauge">
+        <svg viewBox="0 0 64 110" aria-hidden="true"><defs><clipPath id="fmTank"><rect x="6" y="10" width="52" height="94" rx="10"/></clipPath></defs>
+          <rect x="22" y="2" width="20" height="10" rx="3" fill="#0b5a75"/>
+          <rect x="6" y="10" width="52" height="94" rx="10" fill="#e6eef1"/>
+          <g clip-path="url(#fmTank)"><rect id="fmFill" x="6" y="57" width="52" height="47" fill="#ffae00"/><rect x="6" y="10" width="14" height="94" fill="#fff" opacity=".18"/></g>
+          <rect x="6" y="10" width="52" height="94" rx="10" fill="none" stroke="#0b5a75" stroke-width="3"/>
+        </svg>
+        <div><b id="fmL">0 L</b><span id="fmP">0% full</span><small id="fmName">Prime mover · 600 L tank</small></div>
+      </div>
+      <dl class="fm-stats" id="fmStats"></dl>
+    </div>
+    <div class="fm-chart">
+      <svg id="fmChart" viewBox="0 0 560 150" preserveAspectRatio="none" role="img" aria-label="Fuel level over 24 hours"></svg>
+      <div class="fm-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <div class="fm-tip" id="fmTip" hidden></div>
+    </div>
+    <div class="fm-foot"><span>Time <b id="fmClock">00:00</b></span><button type="button" id="fmReplay">Replay</button></div>
+    <ul class="fm-alerts" id="fmAlerts" aria-live="polite"></ul>
+  </div>
+</div></section>
+
+<section class="band calc-band" id="savings"><div class="wrap calc">
+  <div>
+    <span class="kicker">Savings calculator</span>
+    <h2>How much fuel money is leaking from your fleet?</h2>
+    <p class="lead">Move the sliders to match your fleet. We guarantee fleet owners at least a 10% fuel saving per trip by catching siphoning, skimming and wasteful driving.</p>
+  </div>
+  <div class="calc-box">
+    <div class="calc-in">
+      <label for="cVeh">Vehicles <output id="cVehO">10</output></label>
+      <input type="range" id="cVeh" min="1" max="200" value="10">
+      <label for="cSpend">Fuel spend per vehicle, per month <output id="cSpendO">KES 150,000</output></label>
+      <input type="range" id="cSpend" min="10000" max="800000" step="5000" value="150000">
+    </div>
+    <div class="calc-out">
+      <span>Saving at 10%</span>
+      <b id="cMonth">KES 150,000</b><small>per month</small>
+      <strong id="cYear">KES 1,800,000 a year</strong>
+      <a class="btn amber" href="contact.html?service=Fuel%20Monitoring#quote">Get my free demo</a>
+    </div>
+  </div>
+  <p class="calc-note">Estimate only, at the guaranteed minimum of 10%. Your actual savings depend on your vehicles and routes.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -479,7 +529,7 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
   </div>
   ${quoteForm()}
 </div></section>
-` + footer();
+` + footer('\n<script src="assets/fuel-hero.js" defer></script>');
 
 for (const s of SERVICES) {
   const file = s.slug + '.html';
