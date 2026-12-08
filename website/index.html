@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowntrack | Fuel Monitoring & Fleet Tracking in Kenya</title>
+<meta name="description" content="Fuel monitoring, GPS tracking, video telematics and driver management for Kenyan fleets. Real-time refuel and drain alerts, trip consumption and live location.">
+<link rel="canonical" href="https://crowntrack.co.ke/">
+<meta property="og:title" content="Crowntrack | Fuel Monitoring & Fleet Tracking in Kenya">
+<meta property="og:description" content="Fuel monitoring, GPS tracking, video telematics and driver management for Kenyan fleets. Real-time refuel and drain alerts, trip consumption and live location.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://crowntrack.co.ke/assets/img/logo.png">
+<meta name="theme-color" content="#00455e">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="util"><div class="wrap">
+  <span>Mon – Fri, 7:00am – 6:00pm</span>
+  <span class="hide-sm">5th Floor, Avalon Building, Ngong Rd, Nairobi, Kenya</span>
+  <a href="mailto:info@crowntrack.co.ke">info@crowntrack.co.ke</a>
+  <a href="tel:+254733656622">+254 733 656622</a>
+</div></div>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/img/logo.png" alt="Crowntrack – visibility on the move" width="400" height="120"></a>
+  <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <div class="dd">
+      <button type="button" aria-expanded="false">Services</button>
+      <div class="ddm">
+        <a href="fuel-monitoring.html">Fuel Monitoring<small>Real-time fuel levels</small></a>
+        <a href="gps-tracking.html">GPS Tracking<small>Live location</small></a>
+        <a href="asset-tracking.html">Asset Tracking<small>Wireless battery trackers for trailers</small></a>
+        <a href="cold-chain.html">Cold Chain Monitoring<small>Live temperature monitoring and alarms for pharmaceuticals</small></a>
+        <a href="video-telematics.html">Video Telematics<small>Dashcams combined with tracking data</small></a>
+        <a href="driver-management.html">Driver Management<small>Driver ID</small></a>
+      </div>
+    </div>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn amber" href="contact.html#quote">Request a quote</a>
+  </nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Fuel monitoring system · Kenya</span>
+    <h1>Catch every refuel and every <em>drain</em>, as it happens.</h1>
+    <p class="lead">Fuel level sensors on every tank alert you to refuels and fuel theft with the location, time and volume, and show kilometres per litre (km/L) for every trip. On the web and on your phone.</p>
+    <div class="actions"><a class="btn amber" href="contact.html?service=Fuel%20Monitoring#quote">Book a free demo</a><a class="btn ghost" href="#savings">Estimate your savings</a></div>
+    <div class="proof"><div><b>10%+</b><span>Fuel saving per trip, guaranteed</span></div><div><b>~90 min</b><span>Installation per vehicle</span></div><div><b>3k+</b><span>Units tracked</span></div></div>
+  </div>
+  <div class="fm" id="fm" aria-label="Interactive fuel monitoring demo">
+    <div class="fm-top"><b>Fuel monitoring</b><span class="fm-live"><i></i>Demo · 24 h replay</span></div>
+    <div class="fm-tabs" role="group" aria-label="Choose what to monitor">
+      <button type="button" data-k="prime" aria-pressed="true">Prime mover</button>
+      <button type="button" data-k="truck" aria-pressed="false">Truck</button>
+      <button type="button" data-k="reefer" aria-pressed="false">Reefer genset</button>
+      <button type="button" data-k="tank" aria-pressed="false">Diesel tank</button>
+    </div>
+    <div class="fm-main">
+      <div class="fm-gauge">
+        <svg viewBox="0 0 116 72" aria-hidden="true"><defs><clipPath id="fmTank"><rect x="4" y="14" width="108" height="52" rx="3"/></clipPath></defs>
+          <rect x="80" y="5" width="18" height="10" rx="1.5" fill="#0b5a75"/><rect x="77" y="3" width="24" height="4" rx="1" fill="#0b5a75"/>
+          <rect x="4" y="14" width="108" height="52" fill="#e6eef1" rx="3"/>
+          <g clip-path="url(#fmTank)"><rect id="fmFill" x="4" y="40" width="108" height="26" fill="#ffae00" data-top="14" data-h="52"/><rect x="4" y="14" width="108" height="9" fill="#fff" opacity=".22"/></g>
+          <g stroke="#0b5a75" stroke-opacity=".55" stroke-width="5"><path d="M30 14v52M86 14v52"/></g>
+          <g stroke="#fff" stroke-opacity=".7" stroke-width="1"><path d="M4 27.5h108M4 40.5h108M4 53.5h108" stroke-dasharray="3 5"/></g>
+          <rect x="4" y="14" width="108" height="52" rx="3" fill="none" stroke="#0b5a75" stroke-width="3"/>
+          <path d="M22 66v4M94 66v4" stroke="#0b5a75" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div><b id="fmL">0 L</b><span id="fmP">0% full</span><small id="fmName">Prime mover · 600 L tank</small></div>
+      </div>
+      <dl class="fm-stats" id="fmStats"></dl>
+    </div>
+    <div class="fm-chart">
+      <svg id="fmChart" viewBox="0 0 560 150" preserveAspectRatio="none" role="img" aria-label="Fuel level over 24 hours"></svg>
+      <div class="fm-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <div class="fm-tip" id="fmTip" hidden></div>
+    </div>
+    <div class="fm-foot"><span>Time <b id="fmClock">00:00</b></span><button type="button" id="fmReplay">Replay</button></div>
+    <ul class="fm-alerts" id="fmAlerts" aria-live="polite"></ul>
+  </div>
+</div></section>
+
+<section class="band calc-band" id="savings"><div class="wrap calc">
+  <div>
+    <span class="kicker">Savings calculator</span>
+    <h2>How much fuel money is leaking from your fleet?</h2>
+    <p class="lead">Move the sliders to match your fleet. We guarantee fleet owners at least a 10% fuel saving per trip by catching siphoning, skimming and wasteful driving.</p>
+  </div>
+  <div class="calc-box">
+    <div class="calc-in">
+      <label for="cVeh">Vehicles <output id="cVehO">10</output></label>
+      <input type="range" id="cVeh" min="1" max="200" value="10">
+      <label for="cSpend">Fuel spend per vehicle, per month <output id="cSpendO">KES 150,000</output></label>
+      <input type="range" id="cSpend" min="10000" max="800000" step="5000" value="150000">
+    </div>
+    <div class="calc-out">
+      <span>Saving at 10%</span>
+      <b id="cMonth">KES 150,000</b><small>per month</small>
+      <strong id="cYear">KES 1,800,000 a year</strong>
+      <a class="btn amber" href="contact.html?service=Fuel%20Monitoring#quote">Get my free demo</a>
+    </div>
+  </div>
+  <p class="calc-note">Estimate only, at the guaranteed minimum of 10%. Your actual savings depend on your vehicles and routes.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">What we do</span><h2>We guarantee real-time fleet visibility to owners &amp; fleet managers.</h2></div></div>
+  <div class="grid g4">
+    <div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><h3>Refuel and theft alerts</h3><p>Instant alerts on every refuel and fuel drain, with location, time and volume.</p></div><div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><h3>Trip consumption</h3><p>Every trip shows fuel consumption in kilometres per litre (km/L), ready for analysis.</p></div><div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Real-time location</h3><p>Global coverage for every unit, including cross-border movements.</p></div><div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><h3>Web and mobile</h3><p>Use the system on the web or on the mobile app: Android, Huawei and iOS.</p></div>
+  </div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">Services</span><h2>A complete range of fleet management services</h2>
+    <p class="lead">One supplier for the hardware, the installation, the platform and the support.</p></div>
+    <a class="btn line" href="contact.html#quote">Get a quote</a></div>
+  <div class="grid g3">
+    <a class="card" href="fuel-monitoring.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M6 8h7"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></span><h3>Fuel Monitoring</h3><p>Real-time fuel levels, refuel and drain alerts, and kilometres per litre (km/L) for every trip.</p><span class="more">Learn more →</span></a>
+    <a class="card" href="gps-tracking.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><h3>GPS Tracking</h3><p>Live location, trip history and geofences for car owners, fleets, asset financiers and lenders.</p><span class="more">Learn more →</span></a>
+    <a class="card" href="asset-tracking.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h3>Asset Tracking</h3><p>Wireless battery trackers for trailers, containers, machinery and other high-value equipment.</p><span class="more">Learn more →</span></a>
+    <a class="card" href="cold-chain.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 17.5v-6"/><path d="M18 5h2M18 9h2"/></svg></span><h3>Cold Chain Monitoring</h3><p>Live temperature monitoring and alarms for pharmaceuticals, food and other perishable loads.</p><span class="more">Learn more →</span></a>
+    <a class="card" href="video-telematics.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span><h3>Video Telematics</h3><p>Dashcams combined with tracking data, to coach drivers and resolve incidents with evidence.</p><span class="more">Learn more →</span></a>
+    <a class="card" href="driver-management.html"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Driver Management</h3><p>Driver ID, remote immobilisation and fatigue detection: know who is driving every vehicle.</p><span class="more">Learn more →</span></a>
+  </div>
+  <div class="card" style="margin-top:20px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:18px">
+    <span class="ic" style="margin:0"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg></span>
+    <div style="flex:1 1 320px"><h3 style="margin-bottom:4px">GPS device hosting</h3><p>Already have trackers? Our platform supports all major GPS tracking devices on the market. Bring them over and manage everything in one place.</p></div>
+    <a class="btn line" href="contact.html?service=GPS%20Device%20Hosting#quote">Ask about hosting</a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <span class="kicker">Fuel monitoring</span>
+    <h2>Fuel is up to 40% of your running cost. Watch every litre.</h2>
+    <p class="lead">Fuel is lost through siphoning, skimming and bad driving habits. Our sensors flag every violation, on every trip, so the losses stop.</p>
+    <ul class="ticks">
+      <li>Alerts on every refuel and drain, with location, time and volume</li>
+      <li>Kilometres per litre (km/L) for each trip, and idling consumption separately</li>
+      <li>Consumption targets per vehicle or for the whole fleet</li>
+      <li>Proof that fuel is bought at the right stations</li>
+    </ul>
+    <a class="btn amber" href="fuel-monitoring.html">How fuel monitoring works</a>
+  </div>
+  <div class="fleet-types">
+    <div class="ft"><svg viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 26h10V10h18l8 10v6h8M4 26v-4M14 26a4 4 0 1 0 8 0M38 26a4 4 0 1 0 8 0"/></svg><b>Prime movers</b><span>Long-haul tractor units</span></div><div class="ft"><svg viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 8h28v18H4zM32 14h10l8 8v4h-18M10 26a4 4 0 1 0 8 0M38 26a4 4 0 1 0 8 0"/></svg><b>Trucks</b><span>Rigid and distribution trucks</span></div><div class="ft"><svg viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 6h40v20H6zM14 12h8M14 18h8M34 10v12M30 12l8 8M38 12l-8 8"/></svg><b>Reefer gensets</b><span>Refrigeration units on trailers</span></div><div class="ft"><svg viewBox="0 0 52 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 6h32a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4ZM6 16h40M14 28v4M38 28v4"/></svg><b>Diesel tanks</b><span>Stationary storage tanks</span></div>
+    <div class="bigstat"><b>10%+</b><p>Fuel saving per trip we guarantee fleet owners, by catching siphoning, skimming and wasteful driving.</p></div>
+  </div>
+</div></section>
+
+<section class="band teal"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">How it works</span><h2>Three steps to secure your fleet</h2></div></div>
+  <div class="steps">
+    <div class="step" style="background:var(--teal-2);border-color:rgba(255,255,255,.08)"><h3>Request a quote</h3><p style="color:#a9c7d0">Tell our sales team what you need. We evaluate your fleet and send a quote.</p></div>
+    <div class="step" style="background:var(--teal-2);border-color:rgba(255,255,255,.08)"><h3>Free demo</h3><p style="color:#a9c7d0">We show you the system working before you pay anything. Buy with confidence.</p></div>
+    <div class="step" style="background:var(--teal-2);border-color:rgba(255,255,255,.08)"><h3>Installation</h3><p style="color:#a9c7d0">Our engineers fit the hardware. A standard fuel system takes about 90 minutes per vehicle.</p></div>
+  </div>
+  <div style="margin-top:44px">
+    <h3 style="margin-bottom:16px">Every system includes</h3>
+    <div class="chips"><span class="chip">Real-time tracking</span><span class="chip">Fleet immobilisation</span><span class="chip">Multiple alerts</span><span class="chip">Reports and dashboards</span><span class="chip">Global coverage</span><span class="chip">Shortest turnaround time</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">Why Crowntrack</span><h2>Absolute control of your direct fleet running costs</h2></div></div>
+  <div class="grid g4">
+    <div class="card"><b style="font-size:44px;line-height:1;color:var(--teal)">5+</b><p style="margin-top:8px">Years of experience</p></div><div class="card"><b style="font-size:44px;line-height:1;color:var(--teal)">8+</b><p style="margin-top:8px">Service centres</p></div><div class="card"><b style="font-size:44px;line-height:1;color:var(--teal)">3k+</b><p style="margin-top:8px">Units tracked</p></div><div class="card"><b style="font-size:44px;line-height:1;color:var(--teal)">5+</b><p style="margin-top:8px">Products</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></span><h3>Cost effective</h3><p>Real value for your money: systems sized to your fleet, with savings you can measure.</p></div>
+    <div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><h3>End-to-end</h3><p>A one-stop shop: hardware, installation, platform, training and support.</p></div>
+    <div class="card"><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Built on our values</h3><p>Integrity, reliability, accountability, quality service and social responsibility.</p></div>
+  </div>
+</div></section>
+
+<section class="band mist"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">Clients</span><h2>Trusted by transporters and lenders</h2></div></div>
+  <div class="clients"><div class="client"><b>Approved Logistics Ltd</b><span>Long haul transport</span></div><div class="client"><b>Lastel Investments Ltd</b><span>Long haul transport</span></div><div class="client"><b>Masai Carriers Ltd</b><span>Long haul transport</span></div><div class="client"><b>Wavestan Investments Ltd</b><span>Long haul transport</span></div><div class="client"><b>Bubbles Logistics Ltd</b><span>Long haul transport</span></div><div class="client"><b>OYA Microcredit Ltd</b><span>SME microfinance</span></div></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="kicker">FAQ</span><h2>Questions fleet owners ask us</h2></div></div>
+  <div class="faq"><details open><summary>How does fuel monitoring actually save fuel?</summary><p>Fuel is mostly lost through siphoning, skimming and bad driving habits. A fuel monitoring system identifies these violations on every trip. That gives fleet owners at least 10% fuel savings per trip.</p></details><details><summary>Can I access the system from home?</summary><p>Yes. It is web based, so you can use it on anything connected to the internet: PC, laptop or phone. The mobile app is available on Android, Huawei and iOS.</p></details><details><summary>How can you help reduce my fleet maintenance costs?</summary><p>The fleet management system keeps your fleet administration and vehicle maintenance records, and shows maintenance costs per vehicle, with reminders when service is due.</p></details><details><summary>How long does installation take?</summary><p>About 90 minutes for a standard fuel system installation. Additional accessories take more time.</p></details><details><summary>Does it work on cross-border trips?</summary><p>Yes. We guarantee global coverage for all units on cross-border movements.</p></details></div>
+</div></section>
+
+<section class="band teal" id="quote"><div class="wrap quote">
+  <div>
+    <span class="kicker">Get started</span>
+    <h2>Want to try it for free? Talk to us today.</h2>
+    <p class="lead">Tell us about your fleet and we’ll arrange a free demo. No payment until you’re confident it works for you.</p>
+    <ul class="contact-list">
+    <li><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>Call us</small><a href="tel:+254733656622">+254 733 656622</a></div></li>
+    <li><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>Email</small><a href="mailto:info@crowntrack.co.ke">info@crowntrack.co.ke</a></div></li>
+    <li><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Office</small><span>5th Floor, Avalon Building, Ngong Rd, Nairobi, Kenya</span></div></li>
+    <li><span class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Hours</small><span>Mon – Fri, 7:00am – 6:00pm</span></div></li>
+  </ul>
+  </div>
+  <form class="qf" id="quote-form">
+    <h3>Request a quote</h3>
+    <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="q-company">Company</label><input id="q-company" name="company" autocomplete="organization"></div>
+    <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+    <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+    <div class="field"><label for="q-service">Service</label><select id="q-service" name="service"><option>Fuel Monitoring</option><option>GPS Tracking</option><option>Asset Tracking</option><option>Cold Chain Monitoring</option><option>Video Telematics</option><option>Driver Management</option><option>GPS Device Hosting</option><option>Other</option></select></div>
+    <div class="field"><label for="q-fleet">Fleet size</label><select id="q-fleet" name="fleet"><option>1–5 vehicles</option><option>6–20 vehicles</option><option>21–50 vehicles</option><option>51–200 vehicles</option><option>200+ vehicles</option></select></div>
+    <div class="field full"><label for="q-msg">What do you need?</label><textarea id="q-msg" name="message" placeholder="Vehicle types, routes, what you want to control…"></textarea></div>
+    <button class="btn amber" type="submit">Send request</button>
+    <p class="form-msg" role="status"></p>
+    <p class="form-note">Sending opens your email app with the request filled in. Prefer to talk? Call +254 733 656622.</p>
+  </form>
+</div></section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div>
+      <a class="logo-w" href="index.html"><img src="assets/img/logo.png" alt="Crowntrack" width="400" height="120"></a>
+      <p>Crowntrack Limited is a fleet management solutions provider based in Kenya, specialising in fuel monitoring, tracking, IoT, video and security systems.</p>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="fuel-monitoring.html">Fuel Monitoring</a></li><li><a href="gps-tracking.html">GPS Tracking</a></li><li><a href="asset-tracking.html">Asset Tracking</a></li><li><a href="cold-chain.html">Cold Chain Monitoring</a></li><li><a href="video-telematics.html">Video Telematics</a></li><li><a href="driver-management.html">Driver Management</a></li></ul></div>
+    <div><h4>Company</h4><ul>
+      <li><a href="about.html">About us</a></li><li><a href="shop.html">Shop</a></li>
+      <li><a href="contact.html">Contact</a></li><li><a href="privacy-policy.html">Privacy policy</a></li></ul></div>
+    <div><h4>Talk to us</h4><ul>
+      <li><a href="tel:+254733656622">+254 733 656622</a></li><li><a href="mailto:info@crowntrack.co.ke">info@crowntrack.co.ke</a></li>
+      <li>5th Floor, Avalon Building, Ngong Rd, Nairobi, Kenya</li><li>Mon – Fri, 7:00am – 6:00pm</li></ul></div>
+  </div>
+  <div class="base"><div class="wrap"><span>© <span id="year">2025</span> Crowntrack Limited. All rights reserved.</span><span>…visibility on the move</span></div></div>
+</footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/fuel-hero.js" defer></script>
+</body>
+</html>
