@@ -39,7 +39,7 @@ const icon = (k, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="non
 const SERVICES = [
   {
     slug: 'fuel-monitoring', name: 'Fuel Monitoring', icon: 'fuel',
-    short: 'Real-time fuel levels, refuel and drain alerts, and litres per kilometre for every trip.',
+    short: 'Real-time fuel levels, refuel and drain alerts, and kilometres per litre (km/L) for every trip.',
     title: 'Stop paying for fuel you never used',
     lead: 'Fuel sensors and a GPS unit on every tank show you each refuel, every drain and the true consumption of every trip, in real time.',
     body: [
@@ -380,7 +380,7 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
   <div>
     <span class="kicker">Fuel monitoring system · Kenya</span>
     <h1>Catch every refuel and every <em>drain</em>, as it happens.</h1>
-    <p class="lead">Fuel level sensors on every tank alert you to refuels and fuel theft with the location, time and volume, and show litres per kilometre for every trip. On the web and on your phone.</p>
+    <p class="lead">Fuel level sensors on every tank alert you to refuels and fuel theft with the location, time and volume, and show kilometres per litre (km/L) for every trip. On the web and on your phone.</p>
     <div class="actions"><a class="btn amber" href="contact.html?service=Fuel%20Monitoring#quote">Book a free demo</a><a class="btn ghost" href="#savings">Estimate your savings</a></div>
     <div class="proof"><div><b>10%+</b><span>Fuel saving per trip, guaranteed</span></div><div><b>~90 min</b><span>Installation per vehicle</span></div><div><b>3k+</b><span>Units tracked</span></div></div>
   </div>
@@ -444,7 +444,7 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
   <div class="sec-head"><div><span class="kicker">What we do</span><h2>We guarantee real-time fleet visibility to owners &amp; fleet managers.</h2></div></div>
   <div class="grid g4">
     ${[['bell', 'Refuel and theft alerts', 'Instant alerts on every refuel and fuel drain, with location, time and volume.'],
-       ['chart', 'Trip consumption', 'Every trip shows fuel consumed per kilometre (L/km), ready for analysis.'],
+       ['chart', 'Trip consumption', 'Every trip shows fuel consumption in kilometres per litre (km/L), ready for analysis.'],
        ['globe', 'Real-time location', 'Global coverage for every unit, including cross-border movements.'],
        ['phone', 'Web and mobile', 'Use the system on the web or on the mobile app: Android, Huawei and iOS.']]
       .map(([i, t, d]) => `<div class="card"><span class="ic">${icon(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
@@ -472,7 +472,7 @@ pages['index.html'] = () => head('Crowntrack | Fuel Monitoring & Fleet Tracking 
     <p class="lead">Fuel is lost through siphoning, skimming and bad driving habits. Our sensors flag every violation, on every trip, so the losses stop.</p>
     <ul class="ticks">
       <li>Alerts on every refuel and drain, with location, time and volume</li>
-      <li>Litres per kilometre for each trip, and idling consumption separately</li>
+      <li>Kilometres per litre (km/L) for each trip, and idling consumption separately</li>
       <li>Consumption targets per vehicle or for the whole fleet</li>
       <li>Proof that fuel is bought at the right stations</li>
     </ul>

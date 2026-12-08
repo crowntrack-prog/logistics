@@ -46,7 +46,7 @@
     const i = Math.floor(m), L = v => fmt(v) + ' L';
     if (sc.kind === 'vehicle') return [
       ['Distance', fmt(s.dist[i]) + ' km'], ['Fuel used', L(s.used[i])],
-      ['Consumption', s.dist[i] > 5 ? (s.used[i] / s.dist[i]).toFixed(2) + ' L/km' : '–'], ['Theft caught', L(s.loss[i])]];
+      ['Consumption', s.used[i] > 1 ? (s.dist[i] / s.used[i]).toFixed(2) + ' km/L' : '–'], ['Theft caught', L(s.loss[i])]];
     if (sc.kind === 'genset') return [
       ['Running', s.run[i].toFixed(1) + ' h'], ['Fuel used', L(s.used[i])],
       ['Burn rate', s.run[i] > 0.5 ? (s.used[i] / s.run[i]).toFixed(1) + ' L/h' : '–'], ['Theft caught', L(s.loss[i])]];
