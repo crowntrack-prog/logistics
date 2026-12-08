@@ -333,3 +333,24 @@ form.qf h3{grid-column:1/-1;margin:0}
   .benefit:hover .num{background:var(--amber);color:#1d1500}
   .benefit:hover h3{color:var(--teal-3)}
 }
+
+/* same hover style as the benefit cards, for every other static card */
+div.card:not(.benefit),.ft,.step,.product{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+div.card:not(.benefit)::after,.ft::after,.step::after{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.card .ic,.ft svg,.step::before{transition:background-color .25s,color .25s,transform .25s}
+.card h3,.ft b,.step h3,.product h3{transition:color .25s}
+.client{transition:background-color .25s}
+.product .pic img{transition:transform .3s ease}
+@media (hover:hover){
+  div.card:not(.benefit):hover,.ft:hover,.step:hover,.product:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  div.card:not(.benefit):hover::after,.ft:hover::after,.step:hover::after{transform:scaleX(1)}
+  div.card:hover .ic{background:var(--amber);color:#1d1500}
+  div.card:not(.benefit):hover h3,.ft:hover b,.step:hover h3,.product:hover h3{color:var(--teal-3)}
+  .ft:hover svg{color:var(--amber-2)}
+  .step:hover::before{background:var(--amber);color:#1d1500}
+  .product:hover .pic img{transform:scale(1.04)}
+  .client:hover{background:var(--mist)}
+  .teal div.card:hover,.teal .step:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .teal div.card:hover h3,.teal .step:hover h3{color:var(--amber)}
+}
+@media (prefers-reduced-motion:reduce){div.card:hover,.ft:hover,.step:hover,.product:hover,.product:hover .pic img,.benefit:hover{transform:none!important}}
