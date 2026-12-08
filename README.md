@@ -44,6 +44,7 @@ Environment variables `PORT`, `TELTONIKA_PORT`, `SIMULATOR=off`, `ALLOW_UNKNOWN_
 | GET | `/api/summary` | Fleet counts |
 | GET | `/api/stream` | SSE: `snapshot`, `update`, `alert` events |
 | POST | `/api/telemetry` | Ingest from real GPS trackers (object or array) |
+| POST | `/api/flespi` | Target for a flespi HTTP stream (array of flespi messages) |
 
 Push a real device position:
 ```bash
@@ -51,6 +52,36 @@ curl -X POST localhost:3000/api/telemetry -H 'content-type: application/json' \
   -d '{"id":"trk-001","plate":"KDP 001X","lat":-1.30,"lng":36.85,"speed":45,"heading":90,"ignition":true,"fuel":60}'
 ```
 A device that posts here appears on the map right away. Use this for trackers that send HTTP, or for your own gateway.
+
+## Connecting devices through flespi
+
+If your trackers already send to [flespi](https://flespi.io), the server can read their messages from the flespi API.
+This needs only outgoing internet access, so it works on a PC behind a normal router, with no port forwarding or public IP.
+
+1. **Create a token.** In the flespi panel, open **Tokens**, click **+**, choose a **Standard** token (or an ACL token with read access
+   to `gw/devices`), and copy it.
+2. **Give the token to the server.** Create a file called `flespi-token.txt` next to `server.js` and paste the token into it
+   on one line. Git ignores this file, so the token isn't committed. You can also set the `FLESPI_TOKEN` environment variable instead.
+3. **Optional settings** in `config.json` under `"flespi"`:
+   - `devices`: `"all"`, or flespi device IDs like `"1234567,1234568"`
+   - `pollSeconds`: how often to check for new messages (default 10)
+   - `backfillHours`: how much history to load at startup (default 3)
+
+   Set `"simulator": false` to hide the demo vehicles.
+4. **Start the server** with `node server.js`. The window prints:
+   ```
+   Fleet telematics running at http://localhost:3000 (simulator off), flespi on
+   [flespi] connected: 1 device(s): My FMB130 (352093081234567)
+   [flespi] loaded 412 message(s) from the last 3 h
+   ```
+
+Vehicles are matched by IMEI (flespi's `ident`). To set a plate, driver and group, add the IMEI to `devices` in `config.json`.
+Otherwise the flespi device name is shown. These flespi parameters are used: `position.*`, `engine.ignition.status`,
+`external.powersource.voltage`, `battery.voltage`, `vehicle.mileage`, `gsm.signal.level`, and fuel or coolant temperature where present.
+
+**Push instead of polling (for a server with a public address):** in flespi, create a **Stream** of type `http`, with URI
+`http://your.server.address:3000/api/flespi`, and subscribe your devices to it. If `ingestKey` is set, add the header
+`x-api-key` with that value in the stream settings.
 
 ## Connecting a Teltonika FMB130 (or any FMB/FMC/FMM tracker)
 

@@ -4,6 +4,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { startTeltonika } = require('./teltonika');
+const { startFlespi, mapMessage } = require('./flespi');
 
 let CONFIG = {};
 try { CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')); }
@@ -14,6 +15,9 @@ const TELTONIKA_PORT = +env.TELTONIKA_PORT || CONFIG.teltonikaPort || 5027;
 const SIMULATOR = env.SIMULATOR ? env.SIMULATOR !== 'off' : CONFIG.simulator !== false;
 const ALLOW_UNKNOWN = env.ALLOW_UNKNOWN_DEVICES ? env.ALLOW_UNKNOWN_DEVICES !== 'false' : CONFIG.allowUnknownDevices !== false;
 const DEVICES = new Map((CONFIG.devices || []).map(d => [String(d.imei), d]));
+const FLESPI = CONFIG.flespi || {};
+let FLESPI_TOKEN = env.FLESPI_TOKEN || '';
+if (!FLESPI_TOKEN) try { FLESPI_TOKEN = fs.readFileSync(path.join(__dirname, 'flespi-token.txt'), 'utf8').trim(); } catch {}
 const TICK_MS = 2000;                        // how often positions update
 const SIM_SPEED = +env.SIM_SPEED || 6;       // simulated seconds per real second
 const INGEST_KEY = env.INGEST_KEY || CONFIG.ingestKey || ''; // optional key for POST /api/telemetry
@@ -266,6 +270,12 @@ function ingest(t) {
   if (v.lat || v.lng) record(v, ts);
 }
 
+if (FLESPI_TOKEN) startFlespi({
+  token: FLESPI_TOKEN, baseUrl: env.FLESPI_URL || FLESPI.url, selector: FLESPI.devices || 'all',
+  pollSeconds: FLESPI.pollSeconds || 10, backfillHours: FLESPI.backfillHours ?? 3,
+  onMessages: list => { for (const t of list) ingest(t); broadcast('update', fleet()); },
+});
+
 startTeltonika({
   port: TELTONIKA_PORT,
   onLogin: imei => ALLOW_UNKNOWN || DEVICES.has(imei),
@@ -337,6 +347,16 @@ const server = http.createServer(async (req, res) => {
     return json(res, 202, { accepted: items.length });
   }
 
+  // flespi HTTP stream target: flespi POSTs arrays of device messages here
+  if (p === '/api/flespi' && req.method === 'POST') {
+    if (INGEST_KEY && req.headers['x-api-key'] !== INGEST_KEY) return json(res, 401, { error: 'bad api key' });
+    let body; try { body = await readBody(req); } catch { return json(res, 400, { error: 'invalid JSON' }); }
+    const items = (Array.isArray(body) ? body : [body]).map(m => mapMessage(m)).sort((a, b) => a.ts - b.ts);
+    for (const t of items) ingest(t);
+    broadcast('update', fleet());
+    return json(res, 200, { accepted: items.length });
+  }
+
   // static files
   const file = path.join(__dirname, 'public', p === '/' ? 'index.html' : p);
   if (!file.startsWith(path.join(__dirname, 'public'))) return json(res, 403, { error: 'forbidden' });
@@ -347,4 +367,4 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Fleet telematics running at http://localhost:${PORT}` + (SIMULATOR ? ' (simulator on)' : ' (simulator off)')));
+server.listen(PORT, () => console.log(`Fleet telematics running at http://localhost:${PORT}` + (SIMULATOR ? ' (simulator on)' : ' (simulator off)') + (FLESPI_TOKEN ? ', flespi on' : '')));
