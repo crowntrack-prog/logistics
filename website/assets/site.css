@@ -321,3 +321,15 @@ form.qf h3{grid-column:1/-1;margin:0}
   .calc-box{grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:1021px) and (max-width:1240px){.fm-main{grid-template-columns:minmax(0,1fr)}.fm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* service pages: key benefit cards */
+.benefit{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.benefit::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.benefit .num{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:10px;background:var(--mist);color:var(--teal-3);align-self:flex-start;transition:background .25s,color .25s}
+.benefit h3{transition:color .25s}
+@media (hover:hover){
+  .benefit:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .benefit:hover::before{transform:scaleX(1)}
+  .benefit:hover .num{background:var(--amber);color:#1d1500}
+  .benefit:hover h3{color:var(--teal-3)}
+}

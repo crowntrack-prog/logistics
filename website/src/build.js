@@ -559,7 +559,7 @@ for (const s of SERVICES) {
 
 <section class="band mist"><div class="wrap">
   <div class="sec-head"><div><span class="kicker">${s.name}</span><h2>${s.benefitsTitle}</h2></div></div>
-  <div class="grid g3">${s.benefits.map(([t, d], i) => `<div class="card"><div class="num">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+  <div class="grid g3">${s.benefits.map(([t, d], i) => `<div class="card benefit"><div class="num">${String(i + 1).padStart(2, '0')}</div><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
 </div></section>
 ${ctaBand()}
 ` + footer();
