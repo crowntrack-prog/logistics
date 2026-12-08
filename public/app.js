@@ -180,7 +180,7 @@ function renderDetail(full) {
       <div class="speedo"><b>${v.speed}</b><span>km/h ${v.status === 'moving' ? compass(v.heading) : ''}</span></div>
       <span class="pill ${v.status}">${LABEL[v.status]}</span></div>
     <div class="stats">
-      <div class="stat"><span>Fuel</span><b>${v.fuel.toFixed(0)}%</b><div class="bar"><i style="width:${v.fuel}%;background:${fuelColor}"></i></div></div>
+      <div class="stat"><span>Fuel</span>${v.fuel == null ? '<b>—</b><div class="bar"></div>' : `<b>${v.fuel.toFixed(0)}%</b><div class="bar"><i style="width:${v.fuel}%;background:${fuelColor}"></i></div>`}</div>
       <div class="stat"><span>Ignition</span><b>${v.ignition ? 'On' : 'Off'}</b></div>
       <div class="stat"><span>Distance today</span><b>${v.distanceToday.toFixed(1)} km</b></div>
       <div class="stat"><span>Trips today</span><b>${v.tripsToday}</b></div>
@@ -192,10 +192,14 @@ function renderDetail(full) {
     <dt>Route</dt><dd>${esc(v.route)}</dd>
     <dt>Position</dt><dd>${v.lat.toFixed(5)}, ${v.lng.toFixed(5)}</dd>
     <dt>Heading</dt><dd>${v.heading}° ${compass(v.heading)}</dd>
-    <dt>Battery</dt><dd>${v.battery || '—'} V</dd>
-    <dt>Engine temp</dt><dd>${v.temp || '—'} °C</dd>
+    <dt>Vehicle battery</dt><dd>${v.battery ? v.battery + ' V' : '—'}</dd>
+    <dt>Engine temp</dt><dd>${v.temp ? v.temp + ' °C' : '—'}</dd>
     <dt>Geofence</dt><dd>${fences.length ? esc(fences.join(', ')) : 'None'}</dd>
-    <dt>Data source</dt><dd>${v.source === 'device' ? 'GPS device' : 'Simulator'}</dd>
+    <dt>Data source</dt><dd>${v.source === 'device' ? esc(v.model || 'GPS device') : 'Simulator'}</dd>
+    ${v.imei ? `<dt>IMEI</dt><dd>${esc(v.imei)}</dd>` : ''}
+    ${v.sats != null ? `<dt>GPS satellites</dt><dd>${esc(v.sats)}</dd>` : ''}
+    ${v.gsm != null ? `<dt>GSM signal</dt><dd>${esc(v.gsm)} / 5</dd>` : ''}
+    ${v.backupBattery != null ? `<dt>Tracker battery</dt><dd>${esc(v.backupBattery)} V</dd>` : ''}
     <dt>Last update</dt><dd>${hhmm(v.lastUpdate)} (${ago(v.lastUpdate)})</dd></dl>`;
 }
 
@@ -324,7 +328,7 @@ function connect() {
     S.fences = d.geofences; S.alerts = d.alerts; drawFences();
     const first = !S.vehicles.size;
     applyVehicles(d.vehicles, false); groups();
-    if (first) map.fitBounds(L.latLngBounds(d.vehicles.map(v => [v.lat, v.lng])), { padding: [40, 40] });
+    if (first && d.vehicles.length) map.fitBounds(L.latLngBounds(d.vehicles.map(v => [v.lat, v.lng])), { padding: [40, 40], maxZoom: 14 });
     renderAlerts(); loadTrails();
   });
   es.addEventListener('update', e => { const d = JSON.parse(e.data); const n = S.vehicles.size; applyVehicles(d, true); if (S.vehicles.size !== n) groups(); });

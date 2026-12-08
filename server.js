@@ -1,14 +1,24 @@
-// Fleet telematics server: simulated GPS fleet + REST API + live Server-Sent Events.
-// Zero dependencies. Run: node server.js  (PORT, SIM_SPEED, INGEST_KEY env vars optional)
+// Fleet telematics server: simulated GPS fleet + Teltonika TCP listener + REST API + live Server-Sent Events.
+// Zero dependencies. Run: node server.js   Settings: config.json (env vars override).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { startTeltonika } = require('./teltonika');
 
-const PORT = +process.env.PORT || 3000;
+let CONFIG = {};
+try { CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8')); }
+catch (e) { if (e.code !== 'ENOENT') { console.error('config.json is not valid JSON: ' + e.message); process.exit(1); } }
+const env = process.env;
+const PORT = +env.PORT || CONFIG.webPort || 3000;
+const TELTONIKA_PORT = +env.TELTONIKA_PORT || CONFIG.teltonikaPort || 5027;
+const SIMULATOR = env.SIMULATOR ? env.SIMULATOR !== 'off' : CONFIG.simulator !== false;
+const ALLOW_UNKNOWN = env.ALLOW_UNKNOWN_DEVICES ? env.ALLOW_UNKNOWN_DEVICES !== 'false' : CONFIG.allowUnknownDevices !== false;
+const DEVICES = new Map((CONFIG.devices || []).map(d => [String(d.imei), d]));
 const TICK_MS = 2000;                        // how often positions update
-const SIM_SPEED = +process.env.SIM_SPEED || 6; // simulated seconds per real second
-const INGEST_KEY = process.env.INGEST_KEY || ''; // optional key for POST /api/telemetry
-const OFFLINE_AFTER = 5 * 60 * 1000;
+const SIM_SPEED = +env.SIM_SPEED || 6;       // simulated seconds per real second
+const INGEST_KEY = env.INGEST_KEY || CONFIG.ingestKey || ''; // optional key for POST /api/telemetry
+const OFFLINE_AFTER = 5 * 60 * 1000;         // ignition on: expect data at least every few minutes
+const OFFLINE_AFTER_PARKED = 65 * 60 * 1000; // ignition off: Teltonika default sends hourly when stopped
 const OVERSPEED = 80;
 const HISTORY_MAX = 4000;
 
@@ -70,7 +80,7 @@ const alerts = [];
 let alertSeq = 0;
 const clients = new Set();
 
-FLEET.forEach(([plate, type, group, driver, route, maxSpeed], i) => {
+if (SIMULATOR) FLEET.forEach(([plate, type, group, driver, route, maxSpeed], i) => {
   const id = 'v' + (i + 1);
   const pts = ROUTES[route];
   const seg = Math.floor(Math.random() * (pts.length - 1));
@@ -89,7 +99,7 @@ FLEET.forEach(([plate, type, group, driver, route, maxSpeed], i) => {
   history.set(id, []);
 });
 // one device that has lost signal
-vehicles.get('v14').mode = 'offline';
+if (SIMULATOR) vehicles.get('v14').mode = 'offline';
 
 function placeOnRoute(v) {
   const pts = ROUTES[v.route], a = pts[v.seg], b = pts[v.seg + 1];
@@ -106,18 +116,21 @@ function addAlert(v, type, message, level = 'warn', ts = Date.now()) {
 }
 
 function statusOf(v, now = Date.now()) {
-  if (now - v.lastUpdate > OFFLINE_AFTER) return 'offline';
+  if (now - v.lastUpdate > (v.ignition ? OFFLINE_AFTER : OFFLINE_AFTER_PARKED)) return 'offline';
   if (!v.ignition) return 'stopped';
   return v.speed > 3 ? 'moving' : 'idle';
 }
+
+const fleet = () => [...vehicles.values()].filter(v => v.lat || v.lng).map(publicView);
 
 function publicView(v) {
   return {
     id: v.id, plate: v.plate, type: v.type, group: v.group, driver: v.driver, route: v.route,
     lat: round(v.lat), lng: round(v.lng), speed: Math.round(v.speed), heading: Math.round(v.heading),
-    ignition: v.ignition, fuel: round(v.fuel, 1), odometer: Math.round(v.odometer),
+    ignition: v.ignition, fuel: v.fuel == null ? null : round(v.fuel, 1), odometer: Math.round(v.odometer),
     engineHours: round(v.engineHours, 1), distanceToday: round(v.distanceToday / 1000, 1),
     tripsToday: v.tripsToday, battery: v.battery, temp: v.temp, source: v.source,
+    imei: v.imei, model: v.model, sats: v.sats, gsm: v.gsm, backupBattery: v.backupBattery,
     lastUpdate: v.lastUpdate, status: statusOf(v), geofences: [...v.insideFences],
   };
 }
@@ -186,21 +199,84 @@ function record(v, ts) {
 }
 
 // Pre-seed ~3 hours of history so playback works immediately
-(function seed() {
+if (SIMULATOR) (function seed() {
   const dt = 15, now = Date.now(), start = now - 3 * 3600 * 1000;
   for (let t = start; t < now; t += dt * 1000) for (const v of vehicles.values()) step(v, dt, t, true);
   const off = vehicles.get('v14');
-  off.lastUpdate = now - 47 * 60 * 1000; off.ignition = false; off.speed = 0;
+  off.lastUpdate = now - 107 * 60 * 1000; off.ignition = false; off.speed = 0;
   record(off, off.lastUpdate);
   for (const v of vehicles.values()) if (v.speed > OVERSPEED) addAlert(v, 'overspeed', `Overspeed ${Math.round(v.speed)} km/h (limit ${OVERSPEED})`, 'danger', now - 60000);
-  addAlert(off, 'offline', 'Device stopped reporting', 'danger', off.lastUpdate + OFFLINE_AFTER);
+  addAlert(off, 'offline', 'Device stopped reporting', 'danger', off.lastUpdate + OFFLINE_AFTER_PARKED);
 })();
 
 setInterval(() => {
   const ts = Date.now();
   for (const v of vehicles.values()) step(v, TICK_MS / 1000 * SIM_SPEED, ts);
-  broadcast('update', [...vehicles.values()].map(publicView));
+  broadcast('update', fleet());
 }, TICK_MS);
+
+// ---------- Real devices ----------
+// One telemetry point from any source (Teltonika listener or the HTTP API).
+function ingest(t) {
+  let v = vehicles.get(t.id);
+  if (!v) {
+    const d = DEVICES.get(String(t.id)) || {};
+    v = { id: t.id, plate: d.plate || t.plate || t.id, type: d.type || t.type || 'Vehicle', group: d.group || t.group || 'Unassigned',
+      driver: d.driver || t.driver || '—', route: '—', model: d.model || t.model, lat: 0, lng: 0, speed: 0, heading: 0, ignition: false,
+      fuel: null, odometer: 0, engineHours: d.engineHours || 0, distanceToday: 0, tripsToday: 0, battery: 0, temp: 0,
+      lastUpdate: 0, source: 'device', insideFences: new Set() };
+    vehicles.set(t.id, v); history.set(t.id, []);
+  }
+  const ts = t.ts || Date.now();
+  const hasFix = Number.isFinite(t.lat) && Number.isFinite(t.lng) && !(t.lat === 0 && t.lng === 0);
+  if (ts < v.lastUpdate) {                       // buffered record sent late: history only
+    if (hasFix) {
+      const h = history.get(v.id); let i = h.length;
+      while (i > 0 && h[i - 1].ts > ts) i--;
+      h.splice(i, 0, { ts, lat: round(t.lat), lng: round(t.lng), speed: Math.round(t.speed || 0), heading: Math.round(t.heading || 0), ignition: !!t.ignition });
+      if (h.length > HISTORY_MAX) h.shift();
+    }
+    return;
+  }
+  const wasOn = v.ignition, gap = v.lastUpdate ? ts - v.lastUpdate : 0;
+  if (hasFix) {
+    if (v.lat || v.lng) { const d = dist([v.lat, v.lng], [t.lat, t.lng]); if (d < 50000) { v.distanceToday += d; if (t.odometerKm == null) v.odometer += d / 1000; } }
+    v.lat = t.lat; v.lng = t.lng;
+  }
+  v.source = 'device';
+  v.speed = t.speed ?? v.speed;
+  if (t.heading != null && v.speed > 2) v.heading = t.heading;
+  if (t.ignition != null) v.ignition = t.ignition; else if (v.speed > 3) v.ignition = true;
+  if (!wasOn && v.ignition && v.lastUpdate) v.tripsToday++;
+  if (wasOn && gap < 2 * 3600e3) v.engineHours += gap / 3600e3;
+  if (t.odometerKm != null) v.odometer = t.odometerKm;
+  if (t.fuel != null) v.fuel = t.fuel;
+  v.battery = round(t.externalVoltage ?? t.battery ?? v.battery, 1);
+  v.temp = t.coolantTemp ?? t.temp ?? v.temp;
+  if (t.batteryVoltage != null) v.backupBattery = round(t.batteryVoltage, 2);
+  if (t.sats != null) v.sats = t.sats;
+  if (t.gsmSignal != null) v.gsm = t.gsmSignal;
+  if (t.imei) v.imei = t.imei;
+  v.lastUpdate = ts;
+  if (hasFix) checkFences(v, ts, false);
+  if (v.speed > OVERSPEED && ts - (v.lastOverspeed || 0) > 120000) {
+    v.lastOverspeed = ts; addAlert(v, 'overspeed', `Overspeed ${Math.round(v.speed)} km/h (limit ${OVERSPEED})`, 'danger', ts);
+  }
+  if (wasOn !== v.ignition && gap) addAlert(v, 'ignition', `Ignition ${v.ignition ? 'on' : 'off'}`, 'info', ts);
+  if (v.lat || v.lng) record(v, ts);
+}
+
+startTeltonika({
+  port: TELTONIKA_PORT,
+  onLogin: imei => ALLOW_UNKNOWN || DEVICES.has(imei),
+  onRecords: (imei, records) => {
+    records.sort((a, b) => a.ts - b.ts);
+    for (const r of records) ingest({ ...r, id: imei, imei, heading: r.angle, model: 'Teltonika' });
+    const last = records.at(-1);
+    if (last) console.log(`[teltonika] ${imei}: ${records.length} record(s), last ${new Date(last.ts).toISOString()} ${last.lat},${last.lng} ${last.speed} km/h`);
+    broadcast('update', fleet());
+  },
+});
 
 // ---------- HTTP ----------
 function broadcast(event, data) {
@@ -225,13 +301,13 @@ const server = http.createServer(async (req, res) => {
 
   if (p === '/api/stream') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
-    res.write(`event: snapshot\ndata: ${JSON.stringify({ vehicles: [...vehicles.values()].map(publicView), geofences: GEOFENCES, alerts: alerts.slice(0, 100) })}\n\n`);
+    res.write(`event: snapshot\ndata: ${JSON.stringify({ vehicles: fleet(), geofences: GEOFENCES, alerts: alerts.slice(0, 100) })}\n\n`);
     clients.add(res);
     const ka = setInterval(() => res.write(': ping\n\n'), 20000);
     req.on('close', () => { clients.delete(res); clearInterval(ka); });
     return;
   }
-  if (p === '/api/vehicles' && req.method === 'GET') return json(res, 200, [...vehicles.values()].map(publicView));
+  if (p === '/api/vehicles' && req.method === 'GET') return json(res, 200, fleet());
   let m;
   if ((m = p.match(/^\/api\/vehicles\/([\w-]+)$/))) {
     const v = vehicles.get(m[1]); return v ? json(res, 200, publicView(v)) : json(res, 404, { error: 'not found' });
@@ -244,7 +320,7 @@ const server = http.createServer(async (req, res) => {
   if (p === '/api/geofences') return json(res, 200, GEOFENCES);
   if (p === '/api/alerts') return json(res, 200, alerts.slice(0, +url.searchParams.get('limit') || 100));
   if (p === '/api/summary') {
-    const list = [...vehicles.values()].map(publicView), c = s => list.filter(v => v.status === s).length;
+    const list = fleet(), c = s => list.filter(v => v.status === s).length;
     return json(res, 200, { total: list.length, moving: c('moving'), idle: c('idle'), stopped: c('stopped'), offline: c('offline'),
       distanceTodayKm: round(list.reduce((s, v) => s + v.distanceToday, 0), 1) });
   }
@@ -254,23 +330,10 @@ const server = http.createServer(async (req, res) => {
     if (INGEST_KEY && req.headers['x-api-key'] !== INGEST_KEY) return json(res, 401, { error: 'bad api key' });
     let body; try { body = await readBody(req); } catch { return json(res, 400, { error: 'invalid JSON' }); }
     const items = Array.isArray(body) ? body : [body];
-    for (const t of items) {
-      if (!t.id || typeof t.lat !== 'number' || typeof t.lng !== 'number') return json(res, 400, { error: 'id, lat, lng required' });
-      let v = vehicles.get(t.id);
-      if (!v) {
-        v = { id: t.id, plate: t.plate || t.id, type: t.type || 'Vehicle', group: t.group || 'Unassigned', driver: t.driver || '—', route: '—',
-          speed: 0, heading: 0, ignition: true, fuel: 0, odometer: 0, engineHours: 0, distanceToday: 0, tripsToday: 0, battery: 0, temp: 0, insideFences: new Set() };
-        vehicles.set(t.id, v); history.set(t.id, []);
-      }
-      if (v.lat && v.source === 'device') { const d = dist([v.lat, v.lng], [t.lat, t.lng]); v.distanceToday += d; v.odometer += d / 1000; }
-      v.source = 'device';
-      Object.assign(v, { lat: t.lat, lng: t.lng, speed: t.speed ?? v.speed, heading: t.heading ?? v.heading, ignition: t.ignition ?? v.ignition,
-        fuel: t.fuel ?? v.fuel, lastUpdate: t.ts || Date.now() });
-      checkFences(v, v.lastUpdate, false);
-      if (v.speed > OVERSPEED) addAlert(v, 'overspeed', `Overspeed ${Math.round(v.speed)} km/h (limit ${OVERSPEED})`, 'danger');
-      record(v, v.lastUpdate);
-    }
-    broadcast('update', [...vehicles.values()].map(publicView));
+    for (const t of items) if (!t.id || !/^[\w-]+$/.test(t.id) || typeof t.lat !== 'number' || typeof t.lng !== 'number')
+      return json(res, 400, { error: 'id (letters, digits, - or _), lat, lng required' });
+    for (const t of items) ingest(t);
+    broadcast('update', fleet());
     return json(res, 202, { accepted: items.length });
   }
 
@@ -284,4 +347,4 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, () => console.log(`Fleet telematics running at http://localhost:${PORT}`));
+server.listen(PORT, () => console.log(`Fleet telematics running at http://localhost:${PORT}` + (SIMULATOR ? ' (simulator on)' : ' (simulator off)')));

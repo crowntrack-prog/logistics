@@ -1,0 +1,9 @@
+{
+  "webPort": 3000,
+  "teltonikaPort": 5027,
+  "simulator": true,
+  "allowUnknownDevices": true,
+  "devices": [
+    { "imei": "350424060000001", "plate": "KDT 130F", "type": "Truck", "group": "Heavy Haul", "driver": "Test driver", "model": "FMB130" }
+  ]
+}
